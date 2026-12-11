@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teit QR — stylish QR code generator · генератор стильных QR-кодов</title>
+<meta name="description" content="Stylish QR code generator: center logo, frames, an image as the background, Wi-Fi and contact cards, PNG, SVG and PDF export. Runs entirely in your browser. · Генератор стильных QR-кодов с логотипом, рамкой и картинкой-фоном. Всё считается в браузере.">
+<meta name="theme-color" content="#4f46e5">
+<link rel="canonical" href="https://qr.teit.dev/">
+<link rel="alternate" hreflang="ru" href="https://qr.teit.dev/?lang=ru">
+<link rel="alternate" hreflang="en" href="https://qr.teit.dev/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://qr.teit.dev/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teit QR">
+<meta property="og:title" content="Teit QR — stylish QR code generator">
+<meta property="og:description" content="Center logo, image backgrounds, frames, Wi-Fi and contact cards. PNG, SVG and PDF. Runs in your browser. · Стильные QR-коды прямо в браузере.">
+<meta property="og:url" content="https://qr.teit.dev/">
+<meta property="og:image" content="https://qr.teit.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Teit QR — stylish QR code generator">
+<meta name="twitter:description" content="Center logo, image backgrounds, frames, Wi-Fi and contact cards. PNG, SVG and PDF. Runs in your browser.">
+<meta name="twitter:image" content="https://qr.teit.dev/og.png">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./"><img src="favicon.svg" alt="" width="30" height="30">Teit QR</a>
+  <p class="privacy" data-i18n="top.privacy"></p>
+  <div class="seg lang" data-k="lang" role="group" aria-label="Language">
+    <button type="button" data-v="ru">RU</button>
+    <button type="button" data-v="en">EN</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ───────── Настройки ───────── -->
+  <section class="panel" aria-label="Settings">
+
+    <div class="field">
+      <span class="label" data-i18n="l.type"></span>
+      <div class="seg wrap" data-k="type" role="group">
+        <button type="button" data-v="text" data-i18n="type.text"></button>
+        <button type="button" data-v="wifi" data-i18n="type.wifi"></button>
+        <button type="button" data-v="vcard" data-i18n="type.vcard"></button>
+        <button type="button" data-v="email" data-i18n="type.email"></button>
+        <button type="button" data-v="phone" data-i18n="type.phone"></button>
+        <button type="button" data-v="sms" data-i18n="type.sms"></button>
+        <button type="button" data-v="geo" data-i18n="type.geo"></button>
+      </div>
+    </div>
+
+    <!-- Ссылка / текст -->
+    <div class="field" data-type="text">
+      <label for="text" data-i18n="f.text"></label>
+      <textarea id="text" rows="2" data-k="text" spellcheck="false" data-i18n-ph="ph.text"></textarea>
+      <p class="hint" data-i18n="hint.text"></p>
+    </div>
+
+    <!-- Wi-Fi -->
+    <div class="tpl" data-type="wifi">
+      <div class="grid2">
+        <label class="field-i"><span data-i18n="f.ssid"></span><input type="text" data-k="wifiSsid" autocomplete="off" spellcheck="false"></label>
+        <label class="field-i" data-cond="wifiPass"><span data-i18n="f.pass"></span><input type="text" data-k="wifiPass" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="grid2">
+        <label class="sel"><span data-i18n="f.sec"></span>
+          <select data-k="wifiSec">
+            <option value="WPA" data-i18n="sec.wpa"></option>
+            <option value="WEP" data-i18n="sec.wep"></option>
+            <option value="nopass" data-i18n="sec.none"></option>
+          </select></label>
+        <label class="check-row" style="align-self:end"><input type="checkbox" data-k="wifiHidden"> <span data-i18n="f.hidden"></span></label>
+      </div>
+    </div>
+
+    <!-- Визитка -->
+    <div class="tpl" data-type="vcard">
+      <div class="grid2">
+        <label class="field-i"><span data-i18n="f.first"></span><input type="text" data-k="vcFirst" autocomplete="off"></label>
+        <label class="field-i"><span data-i18n="f.last"></span><input type="text" data-k="vcLast" autocomplete="off"></label>
+        <label class="field-i"><span data-i18n="f.org"></span><input type="text" data-k="vcOrg" autocomplete="off"></label>
+        <label class="field-i"><span data-i18n="f.jobtitle"></span><input type="text" data-k="vcTitle" autocomplete="off"></label>
+        <label class="field-i"><span data-i18n="f.phone"></span><input type="text" data-k="vcPhone" inputmode="tel" autocomplete="off"></label>
+        <label class="field-i"><span data-i18n="f.email"></span><input type="text" data-k="vcEmail" inputmode="email" autocomplete="off"></label>
+        <label class="field-i"><span data-i18n="f.url"></span><input type="text" data-k="vcUrl" inputmode="url" autocomplete="off"></label>
+        <label class="field-i"><span data-i18n="f.addr"></span><input type="text" data-k="vcAddr" autocomplete="off"></label>
+      </div>
+    </div>
+
+    <!-- E-mail -->
+    <div class="tpl" data-type="email">
+      <label class="field-i"><span data-i18n="f.mailto"></span><input type="text" data-k="mailTo" inputmode="email" autocomplete="off"></label>
+      <label class="field-i"><span data-i18n="f.subject"></span><input type="text" data-k="mailSubject" autocomplete="off"></label>
+      <label class="field-i"><span data-i18n="f.body"></span><textarea rows="3" data-k="mailBody"></textarea></label>
+    </div>
+
+    <!-- Телефон -->
+    <div class="tpl" data-type="phone">
+      <label class="field-i"><span data-i18n="f.phone2"></span><input type="text" data-k="phone" inputmode="tel" placeholder="+996 555 123 456" autocomplete="off"></label>
+    </div>
+
+    <!-- SMS -->
+    <div class="tpl" data-type="sms">
+      <label class="field-i"><span data-i18n="f.smsnum"></span><input type="text" data-k="smsNum" inputmode="tel" placeholder="+996 555 123 456" autocomplete="off"></label>
+      <label class="field-i"><span data-i18n="f.smstext"></span><textarea rows="2" data-k="smsText"></textarea></label>
+    </div>
+
+    <!-- Геопозиция -->
+    <div class="tpl" data-type="geo">
+      <div class="grid2">
+        <label class="field-i"><span data-i18n="f.lat"></span><input type="text" data-k="geoLat" inputmode="decimal" placeholder="42.8746" autocomplete="off"></label>
+        <label class="field-i"><span data-i18n="f.lng"></span><input type="text" data-k="geoLng" inputmode="decimal" placeholder="74.5698" autocomplete="off"></label>
+      </div>
+      <div class="row"><button type="button" class="btn ghost" id="locate" data-i18n="btn.locate"></button></div>
+      <p class="hint" data-i18n="hint.geo"></p>
+    </div>
+
+    <div class="field" style="margin-top:16px">
+      <span class="label" data-i18n="l.mode"></span>
+      <div class="seg seg-3" data-k="mode" role="group">
+        <button type="button" data-v="style" data-i18n="mode.style"></button>
+        <button type="button" data-v="art" data-i18n="mode.art"></button>
+        <button type="button" data-v="both" data-i18n="mode.both"></button>
+      </div>
+      <p class="hint" id="modeHint"></p>
+    </div>
+
+    <div class="field">
+      <span class="label" data-i18n="l.presets"></span>
+      <div class="presets" id="presets"></div>
+    </div>
+
+    <!-- Фон-картинка -->
+    <section class="group" data-show="art both">
+      <h2 data-i18n="h.bg"></h2>
+      <div class="row">
+        <label class="btn" for="bgFile" data-i18n="btn.upload"></label>
+        <input id="bgFile" type="file" accept="image/*" hidden>
+        <button type="button" class="btn ghost" id="bgReset" data-i18n="btn.demo"></button>
+      </div>
+      <p class="hint" id="bgNote"></p>
+      <label class="slider"><span data-i18n="s.fade"></span>
+        <input type="range" min="0" max="70" step="1" data-k="fade"><output data-o="fade" data-suffix="%"></output></label>
+      <label class="slider"><span data-i18n="s.dots"></span>
+        <input type="range" min="40" max="90" step="1" data-k="dotSize"><output data-o="dotSize" data-suffix="%"></output></label>
+      <label class="slider"><span data-i18n="s.legib"></span>
+        <input type="range" min="0" max="60" step="1" data-k="cellTint"><output data-o="cellTint" data-suffix="%"></output></label>
+    </section>
+
+    <!-- Цвета -->
+    <section class="group" data-show="style">
+      <h2 data-i18n="h.colors"></h2>
+      <div class="colors">
+        <label class="color"><span data-i18n="c.dots"></span><input type="color" data-k="fg"></label>
+        <label class="color" data-cond="gradient"><span data-i18n="c.grad2"></span><input type="color" data-k="fg2"></label>
+        <label class="color"><span data-i18n="c.bg"></span><input type="color" data-k="bg"></label>
+      </div>
+      <label class="check-row"><input type="checkbox" data-k="gradient"> <span data-i18n="chk.grad"></span></label>
+    </section>
+
+    <section class="group" data-show="art both">
+      <h2 data-i18n="h.base"></h2>
+      <div class="colors">
+        <label class="color"><span data-i18n="c.base"></span><input type="color" data-k="bg"></label>
+      </div>
+      <p class="hint" data-i18n="hint.base"></p>
+    </section>
+
+    <!-- Форма -->
+    <section class="group">
+      <h2 data-i18n="h.shape"></h2>
+      <div class="grid2">
+        <label class="sel"><span data-i18n="s.dotshape"></span>
+          <select data-k="shape">
+            <option value="square" data-i18n="shp.square"></option>
+            <option value="rounded" data-i18n="shp.rounded"></option>
+            <option value="dot" data-i18n="shp.dot"></option>
+            <option value="diamond" data-i18n="shp.diamond"></option>
+            <option value="plus" data-i18n="shp.plus"></option>
+          </select></label>
+        <label class="sel"><span data-i18n="s.eyeframe"></span>
+          <select data-k="eyeFrame">
+            <option value="square" data-i18n="eye.square"></option>
+            <option value="rounded" data-i18n="eye.rounded"></option>
+            <option value="circle" data-i18n="eye.circle"></option>
+          </select></label>
+        <label class="sel"><span data-i18n="s.eyeball"></span>
+          <select data-k="eyeBall">
+            <option value="square" data-i18n="ball.square"></option>
+            <option value="rounded" data-i18n="ball.rounded"></option>
+            <option value="circle" data-i18n="ball.circle"></option>
+          </select></label>
+        <label class="sel"><span data-i18n="s.ecc"></span>
+          <select data-k="ecc">
+            <option value="L">L — 7%</option>
+            <option value="M">M — 15%</option>
+            <option value="Q">Q — 25%</option>
+            <option value="H">H — 30%</option>
+          </select></label>
+      </div>
+      <label class="slider"><span data-i18n="s.card"></span>
+        <input type="range" min="0" max="50" step="1" data-k="cardRadius"><output data-o="cardRadius" data-suffix="%"></output></label>
+      <p class="hint" data-i18n="hint.card"></p>
+      <label class="check-row"><input type="checkbox" data-k="eyeCustom"> <span data-i18n="chk.eyecolor"></span></label>
+      <div class="colors" data-cond="eyeCustom">
+        <label class="color"><span data-i18n="c.eyeframe"></span><input type="color" data-k="eyeFrameColor"></label>
+        <label class="color"><span data-i18n="c.eyeball"></span><input type="color" data-k="eyeBallColor"></label>
+      </div>
+    </section>
+
+    <!-- Логотип -->
+    <section class="group" data-show="style both">
+      <h2 data-i18n="h.logo"></h2>
+      <div class="row">
+        <label class="btn" for="logoFile" data-i18n="btn.logo"></label>
+        <input id="logoFile" type="file" accept="image/*" hidden>
+        <button type="button" class="btn ghost" id="logoReset" data-i18n="btn.remove"></button>
+      </div>
+      <div data-cond="logo">
+        <label class="slider"><span data-i18n="s.size"></span>
+          <input type="range" min="10" max="35" step="1" data-k="logoSize"><output data-o="logoSize" data-suffix="%"></output></label>
+        <div class="grid2">
+          <label class="sel"><span data-i18n="s.backing"></span>
+            <select data-k="logoBacking">
+              <option value="circle" data-i18n="back.circle"></option>
+              <option value="square" data-i18n="back.square"></option>
+              <option value="none" data-i18n="back.none"></option>
+            </select></label>
+          <label class="check-row" style="align-self:end"><input type="checkbox" data-k="logoRound"> <span data-i18n="chk.round"></span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Рамка -->
+    <section class="group">
+      <h2 data-i18n="h.frame"></h2>
+      <label class="check-row"><input type="checkbox" data-k="frame"> <span data-i18n="chk.frame"></span></label>
+      <div data-cond="frame">
+        <div class="grid2">
+          <label class="field-i"><span data-i18n="f.title"></span><input type="text" data-k="title" maxlength="40" data-i18n-ph="ph.title"></label>
+          <label class="field-i"><span data-i18n="f.subtitle"></span><input type="text" data-k="subtitle" maxlength="70" data-i18n-ph="ph.subtitle"></label>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <span class="label" data-i18n="l.pos"></span>
+            <div class="seg" data-k="framePos" role="group">
+              <button type="button" data-v="bottom" data-i18n="pos.bottom"></button>
+              <button type="button" data-v="top" data-i18n="pos.top"></button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label" data-i18n="l.icon"></span>
+            <div class="seg seg-3" data-k="iconPos" role="group">
+              <button type="button" data-v="left" data-i18n="icon.left"></button>
+              <button type="button" data-v="right" data-i18n="icon.right"></button>
+              <button type="button" data-v="none" data-i18n="icon.none"></button>
+            </div>
+          </div>
+        </div>
+        <div data-cond="iconOn">
+          <div class="icons" id="icons" role="group" aria-label="Icon"></div>
+          <div class="row">
+            <label class="btn ghost" for="iconFile" data-i18n="btn.customicon"></label>
+            <input id="iconFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <label class="slider"><span data-i18n="s.frameradius"></span>
+          <input type="range" min="0" max="50" step="1" data-k="frameRadius"><output data-o="frameRadius" data-suffix="%"></output></label>
+        <div class="colors">
+          <label class="color"><span data-i18n="c.frame"></span><input type="color" data-k="frameColor"></label>
+          <label class="color"><span data-i18n="c.text"></span><input type="color" data-k="frameText"></label>
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+  <!-- ───────── Превью ───────── -->
+  <aside class="preview" aria-label="Result">
+    <div class="stage-wrap">
+      <div class="stage" id="stage" aria-live="polite"></div>
+    </div>
+    <div class="check" id="check" role="status"></div>
+
+    <div class="export">
+      <div class="export-sel">
+        <label class="sel inline"><span data-i18n="l.pngsize"></span>
+          <select id="pngSize">
+            <option value="512">512 px</option>
+            <option value="1024" selected>1024 px</option>
+            <option value="2048">2048 px</option>
+            <option value="4096">4096 px</option>
+          </select></label>
+        <label class="sel inline"><span data-i18n="l.printsize"></span>
+          <select id="printSize">
+            <option value="30">30 mm</option>
+            <option value="40">40 mm</option>
+            <option value="50" selected>50 mm</option>
+            <option value="80">80 mm</option>
+            <option value="100">100 mm</option>
+            <option value="150">150 mm</option>
+            <option value="210">210 mm</option>
+          </select></label>
+      </div>
+      <div class="row">
+        <button type="button" class="btn primary" id="dlPng" data-i18n="btn.png"></button>
+        <button type="button" class="btn" id="dlSvg" data-i18n="btn.svg"></button>
+        <button type="button" class="btn" id="dlPdf" data-i18n="btn.pdf"></button>
+        <button type="button" class="btn ghost" id="copyPng" data-i18n="btn.copy"></button>
+      </div>
+      <p class="hint print-hint" data-i18n="hint.print"></p>
+      <p class="hint warn-font" id="fontWarn" hidden></p>
+      <p class="hint export-hint" data-i18n="hint.export"></p>
+    </div>
+  </aside>
+
+</main>
+
+<!-- ───────── Баннер Teit ───────── -->
+<aside class="promo-wrap">
+  <a class="promo" href="https://teit.dev/?utm_source=qr&amp;utm_medium=banner" target="_blank" rel="noopener">
+    <span class="promo-glow" aria-hidden="true"></span>
+    <img class="promo-logo" src="favicon.svg" alt="" width="52" height="52">
+    <span class="promo-text">
+      <strong data-i18n="promo.made"></strong>
+      <span data-i18n="promo.desc"></span>
+    </span>
+    <span class="promo-cta"><span data-i18n="promo.cta"></span> <i aria-hidden="true">↗</i></span>
+  </a>
+</aside>
+
+<footer class="foot">
+  <span>Teit QR · <a href="https://teit.dev">teit.dev</a></span>
+  <span data-i18n="foot.free"></span>
+</footer>
+
+<noscript><p style="padding:24px">JavaScript is required.</p></noscript>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/zxing.min.js"></script>
+<script src="vendor/opentype.min.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
