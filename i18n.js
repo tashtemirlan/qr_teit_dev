@@ -82,7 +82,7 @@ window.I18N = {
     'err.img': 'Не удалось открыть изображение',
     'warn.nofont': 'Для некоторых символов нет шрифта: подпись в SVG и PDF останется текстом.',
 
-    'promo.made': 'Сделано в Teit corp',
+    'promo.made': 'Сделано в Teit dev',
     'promo.desc': 'Разрабатываем и поддерживаем цифровые продукты: мобильные и веб-приложения.',
     'promo.cta': 'Открыть teit.dev',
     'foot.free': 'Бесплатно, без регистрации и водяных знаков.',
@@ -169,7 +169,7 @@ window.I18N = {
     'err.img': 'Could not open the image',
     'warn.nofont': 'Some characters are missing from the built-in font, so the caption stays live text in SVG and PDF.',
 
-    'promo.made': 'Made by Teit corp',
+    'promo.made': 'Made by Teit dev',
     'promo.desc': 'We design, build and support digital products: mobile and web apps.',
     'promo.cta': 'Visit teit.dev',
     'foot.free': 'Free, no sign-up, no watermarks.',

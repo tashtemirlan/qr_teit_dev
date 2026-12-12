@@ -178,13 +178,13 @@ flowchart LR
 
 ## Команда
 
-[**Teit corp**](https://teit.dev) — команда, которая разрабатывает и поддерживает продукты. Teit QR — один из наших инструментов.
+[**Teit dev**](https://teit.dev) — команда, которая разрабатывает и поддерживает продукты. Teit QR — один из наших инструментов.
 
 <div align="center">
 <br>
 
 **[qr.teit.dev](https://qr.teit.dev)** · **[teit.dev](https://teit.dev)**
 
-<sub>© Teit corp</sub>
+<sub>© Teit dev</sub>
 
 </div>

@@ -179,13 +179,13 @@ All libraries and fonts live in the repository, no CDNs. Licenses are in [`vendo
 
 ## Team
 
-[**Teit corp**](https://teit.dev) is a team that builds and maintains products. Teit QR is one of our tools.
+[**Teit dev**](https://teit.dev) is a team that builds and maintains products. Teit QR is one of our tools.
 
 <div align="center">
 <br>
 
 **[qr.teit.dev](https://qr.teit.dev)** · **[teit.dev](https://teit.dev)**
 
-<sub>© Teit corp</sub>
+<sub>© Teit dev</sub>
 
 </div>
