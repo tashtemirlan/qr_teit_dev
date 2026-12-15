@@ -86,6 +86,7 @@ window.I18N = {
     'promo.desc': 'Разрабатываем и поддерживаем цифровые продукты: мобильные и веб-приложения.',
     'promo.cta': 'Открыть teit.dev',
     'foot.free': 'Бесплатно, без регистрации и водяных знаков.',
+    'foot.tools': 'Бесплатные калькуляторы и QR-меню',
   },
 
   en: {
@@ -173,5 +174,6 @@ window.I18N = {
     'promo.desc': 'We design, build and support digital products: mobile and web apps.',
     'promo.cta': 'Visit teit.dev',
     'foot.free': 'Free, no sign-up, no watermarks.',
+    'foot.tools': 'Free calculators and QR menu',
   },
 };

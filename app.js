@@ -730,6 +730,8 @@ function applyI18n() {
   document.title = t('meta.title');
   $$('[data-i18n]').forEach(el => (el.textContent = t(el.dataset.i18n)));
   $$('[data-i18n-ph]').forEach(el => (el.placeholder = t(el.dataset.i18nPh)));
+  const tl = $('#toolsLink');
+  if (tl) tl.href = `https://tools.teit.dev/${LANG === 'en' ? 'en' : 'ru'}/?utm_source=qr&utm_medium=footer`;
   buildPresets(); buildIcons();
   S.lang = LANG;
   syncControls();
