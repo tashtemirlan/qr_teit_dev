@@ -105,7 +105,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
 /* ── переключатель языка ── */
 .seg.lang{width:auto;flex:none}
-.seg.lang button{flex:none;padding:5px 12px;font-size:13px}
+.seg.lang a{padding:5px 12px;font-weight:600;font-size:13px;color:var(--ink);text-decoration:none;border-right:1px solid var(--line)}
+.seg.lang a:last-child{border-right:0}
+.seg.lang a.on{background:var(--accent);color:var(--accent-ink)}
 
 /* ── чипы типа данных ── */
 .seg.wrap{flex-wrap:wrap;border:0;overflow:visible;gap:6px}
