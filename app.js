@@ -14,18 +14,8 @@ const f  = v => Math.round(v * 100) / 100;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /* ───────── Язык ───────── */
-const LS = {
-  get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} },
-};
-function detectLang() {
-  const q = new URLSearchParams(location.search).get('lang');
-  if (q === 'ru' || q === 'en') return q;
-  const saved = LS.get('teitqr.lang');
-  if (saved === 'ru' || saved === 'en') return saved;
-  return /^(ru|ky|kk|be|uk)/i.test(navigator.language || '') ? 'ru' : 'en';
-}
-let LANG = detectLang();
+// Язык задаёт сама страница: /ru/ или /en/. Выбор по браузеру — в lang-redirect.js на корне.
+let LANG = document.documentElement.lang === 'en' ? 'en' : 'ru';
 const t = (k, a) => {
   const v = (I18N[LANG] && I18N[LANG][k]) ?? I18N.ru[k] ?? k;
   return a !== undefined ? v.replace('%s', a) : v;
@@ -220,7 +210,7 @@ async function loadFonts() {
   try {
     const out = { 500: [], 800: [] };
     await Promise.all([500, 800].flatMap(w => FONT_SUBSETS.map(async (sub, i) => {
-      const r = await fetch(`fonts/inter-${sub}-${w}.woff`);
+      const r = await fetch(`/fonts/inter-${sub}-${w}.woff`);
       if (!r.ok) throw new Error(sub);
       out[w][i] = opentype.parse(await r.arrayBuffer());
     })));
@@ -616,8 +606,8 @@ $('#dlPdf').addEventListener('click', async e => {
   btn.textContent = t('pdf.busy'); btn.disabled = true;
   let holder;
   try {
-    if (!window.jspdf) await loadScript('vendor/jspdf.umd.min.js');
-    if (!window.svg2pdf) await loadScript('vendor/svg2pdf.umd.min.js');
+    if (!window.jspdf) await loadScript('/vendor/jspdf.umd.min.js');
+    if (!window.svg2pdf) await loadScript('/vendor/svg2pdf.umd.min.js');
     const mm = +$('#printSize').value;
     const { svg, W, H } = buildSVG(last.cfg, last.matrix);
     const hmm = mm * H / W;
@@ -662,7 +652,7 @@ function syncControls() {
   $$('[data-k]').forEach(el => {
     const k = el.dataset.k;
     if (el.classList.contains('seg')) {
-      $$('button', el).forEach(b => b.classList.toggle('on', b.dataset.v === S[k]));
+      $$('[data-v]', el).forEach(b => b.classList.toggle('on', b.dataset.v === S[k]));
     } else if (el.type === 'checkbox') el.checked = !!S[k];
     else if (el.value !== String(S[k])) el.value = S[k];
   });
@@ -683,8 +673,12 @@ $$('[data-k]').forEach(el => {
   const k = el.dataset.k;
   if (el.classList.contains('seg')) {
     el.addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
-      if (k === 'lang') { setLang(b.dataset.v); return; }
+      const b = e.target.closest('[data-v]'); if (!b) return;
+      if (k === 'lang') {
+        // обычный клик меняет язык на месте, чтобы не потерять настройки; новая вкладка открывается как ссылка
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault(); setLang(b.dataset.v); return;
+      }
       S[k] = b.dataset.v;
       if (k === 'mode') onModeChange();
       syncControls(); schedule();
@@ -730,6 +724,7 @@ function applyI18n() {
   document.title = t('meta.title');
   $$('[data-i18n]').forEach(el => (el.textContent = t(el.dataset.i18n)));
   $$('[data-i18n-ph]').forEach(el => (el.placeholder = t(el.dataset.i18nPh)));
+  $('.brand').href = `/${LANG}/`;
   const tl = $('#toolsLink');
   if (tl) tl.href = `https://tools.teit.dev/${LANG === 'en' ? 'en' : 'ru'}/?utm_source=qr&utm_medium=footer`;
   buildPresets(); buildIcons();
@@ -737,7 +732,9 @@ function applyI18n() {
   syncControls();
 }
 function setLang(l) {
-  LANG = l; LS.set('teitqr.lang', l);
+  LANG = l;
+  try { localStorage.setItem('teitqr.lang', l); } catch (_) {}
+  history.replaceState(null, '', `/${l}/${location.search}${location.hash}`);
   applyI18n(); schedule();
 }
 

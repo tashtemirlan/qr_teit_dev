@@ -1,5 +1,16 @@
 # tools
 
+## Страницы /ru/ и /en/
+
+`ru/index.html` и `en/index.html` собираются из `tools/template.html` и текстов `i18n.js`. Руками их не правьте.
+После правки шаблона или текстов запустите из корня проекта и закоммитьте результат:
+
+```sh
+node tools/build.mjs
+```
+
+## Шрифты
+
 Шрифты в `fonts/` взяты из npm-пакета `@fontsource/inter` (файлы `files/inter-<subset>-<weight>-normal.woff`).
 Чтобы обновить:
 
